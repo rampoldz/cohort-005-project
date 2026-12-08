@@ -17,7 +17,9 @@ export function LessonNote({
   const isSaving = fetcher.state !== "idle";
   const error = fetcher.data?.error;
   const draft = describeNoteDraft(body);
-  const unchanged = body === (note?.body ?? "");
+  // The server stores the trimmed body, so compare trimmed: otherwise a note
+  // saved with a trailing space reads "Unsaved changes" right after saving.
+  const unchanged = body.trim() === (note?.body ?? "");
 
   return (
     <Card className="mb-8">
