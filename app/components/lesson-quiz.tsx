@@ -76,7 +76,7 @@ export function QuizSection({
   if (showResult) {
     return (
       <Card className="mb-8">
-        <CardContent className="p-6">
+        <CardContent>
           <div className="mb-4 flex items-center gap-2">
             <HelpCircle className="size-5 text-primary" />
             <h2 className="text-xl font-semibold">{quiz.title}</h2>
@@ -172,7 +172,7 @@ export function QuizSection({
   if (!showQuiz && bestAttempt?.passed) {
     return (
       <Card className="mb-8">
-        <CardContent className="p-6">
+        <CardContent>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Trophy className="size-5 text-green-600" />
@@ -197,7 +197,7 @@ export function QuizSection({
 
   return (
     <Card className="mb-8">
-      <CardContent className="p-6">
+      <CardContent>
         <div className="mb-4 flex items-center gap-2">
           <HelpCircle className="size-5 text-primary" />
           <h2 className="text-xl font-semibold">{quiz.title}</h2>
