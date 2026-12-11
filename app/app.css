@@ -154,3 +154,72 @@
 .dark .accent {
   --accent-shade: var(--accent-dark);
 }
+
+/* A Tint from the tint module: one Accent Colour across the whole page. The
+   module sets `data-tint` and `--tint-hue` on <html>; every colour below is
+   built from that hue at a fixed lightness, so each Tint keeps the neutral
+   design's contrast in both Themes. Hues alone, not the Rainbow's shades,
+   because the Dark Shades include #FFFF00 and #4B0082, which fail as text. */
+:root[data-tint] {
+  --background: oklch(0.975 0.025 var(--tint-hue));
+  --foreground: oklch(0.2 0.03 var(--tint-hue));
+  --card: oklch(0.99 0.012 var(--tint-hue));
+  --card-foreground: oklch(0.2 0.03 var(--tint-hue));
+  --popover: oklch(0.99 0.012 var(--tint-hue));
+  --popover-foreground: oklch(0.2 0.03 var(--tint-hue));
+  --primary: oklch(0.5 0.16 var(--tint-hue));
+  --primary-foreground: oklch(0.985 0.01 var(--tint-hue));
+  --secondary: oklch(0.935 0.045 var(--tint-hue));
+  --secondary-foreground: oklch(0.25 0.05 var(--tint-hue));
+  --muted: oklch(0.935 0.045 var(--tint-hue));
+  --muted-foreground: oklch(0.48 0.05 var(--tint-hue));
+  --accent: oklch(0.92 0.055 var(--tint-hue));
+  --accent-foreground: oklch(0.25 0.05 var(--tint-hue));
+  --border: oklch(0.88 0.055 var(--tint-hue));
+  --input: oklch(0.88 0.055 var(--tint-hue));
+  --ring: oklch(0.65 0.12 var(--tint-hue));
+  --sidebar: oklch(0.955 0.035 var(--tint-hue));
+  --sidebar-foreground: oklch(0.2 0.03 var(--tint-hue));
+  --sidebar-primary: oklch(0.5 0.16 var(--tint-hue));
+  --sidebar-primary-foreground: oklch(0.985 0.01 var(--tint-hue));
+  --sidebar-accent: oklch(0.91 0.055 var(--tint-hue));
+  --sidebar-accent-foreground: oklch(0.25 0.05 var(--tint-hue));
+  --sidebar-border: oklch(0.88 0.055 var(--tint-hue));
+  --sidebar-ring: oklch(0.65 0.12 var(--tint-hue));
+}
+
+:root.dark[data-tint] {
+  --background: oklch(0.18 0.04 var(--tint-hue));
+  --foreground: oklch(0.97 0.01 var(--tint-hue));
+  --card: oklch(0.23 0.05 var(--tint-hue));
+  --card-foreground: oklch(0.97 0.01 var(--tint-hue));
+  --popover: oklch(0.23 0.05 var(--tint-hue));
+  --popover-foreground: oklch(0.97 0.01 var(--tint-hue));
+  --primary: oklch(0.82 0.13 var(--tint-hue));
+  --primary-foreground: oklch(0.2 0.04 var(--tint-hue));
+  --secondary: oklch(0.28 0.04 var(--tint-hue));
+  --secondary-foreground: oklch(0.97 0.01 var(--tint-hue));
+  --muted: oklch(0.28 0.04 var(--tint-hue));
+  --muted-foreground: oklch(0.74 0.04 var(--tint-hue));
+  --accent: oklch(0.3 0.05 var(--tint-hue));
+  --accent-foreground: oklch(0.97 0.01 var(--tint-hue));
+  --border: oklch(0.85 0.06 var(--tint-hue) / 15%);
+  --input: oklch(0.85 0.06 var(--tint-hue) / 20%);
+  --ring: oklch(0.6 0.1 var(--tint-hue));
+  --sidebar: oklch(0.21 0.045 var(--tint-hue));
+  --sidebar-foreground: oklch(0.97 0.01 var(--tint-hue));
+  --sidebar-primary: oklch(0.82 0.13 var(--tint-hue));
+  --sidebar-primary-foreground: oklch(0.2 0.04 var(--tint-hue));
+  --sidebar-accent: oklch(0.3 0.05 var(--tint-hue));
+  --sidebar-accent-foreground: oklch(0.97 0.01 var(--tint-hue));
+  --sidebar-border: oklch(0.85 0.06 var(--tint-hue) / 15%);
+  --sidebar-ring: oklch(0.6 0.1 var(--tint-hue));
+}
+
+/* Under a Tint the page is one colour, so Accent Colours give way to it. */
+[data-tint] .accent {
+  --accent-shade: oklch(0.88 0.08 var(--tint-hue));
+}
+.dark[data-tint] .accent {
+  --accent-shade: oklch(0.8 0.14 var(--tint-hue));
+}

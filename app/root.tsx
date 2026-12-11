@@ -10,6 +10,7 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { tintScript } from "~/modules/tint";
 
 const darkModeScript = `
 (function() {
@@ -44,6 +45,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* oxlint-disable-next-line react/no-danger -- a constant script, not user input */}
         <script dangerouslySetInnerHTML={{ __html: darkModeScript }} />
+        {/* oxlint-disable-next-line react/no-danger -- built from constants in the tint module, not user input */}
+        <script dangerouslySetInnerHTML={{ __html: tintScript() }} />
         <Meta />
         <Links />
       </head>

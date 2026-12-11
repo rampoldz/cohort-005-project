@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { CourseImage } from "~/components/course-image";
 import { DevUI } from "~/components/dev-ui";
+import { TintPicker } from "~/components/tint-picker";
 import { accentAt, accentStyle } from "~/modules/rainbow";
 import { getCurrentUserId, getDevCountry } from "~/lib/session";
 import { getCountryTierInfo, COUNTRIES } from "~/lib/ppp";
@@ -208,6 +209,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             >
               Courses
             </Link>
+            <TintPicker />
             <button
               onClick={toggleDarkMode}
               className="rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground"
