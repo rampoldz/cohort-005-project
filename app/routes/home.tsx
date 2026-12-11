@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import type { Route } from "./+types/home";
 import { Button } from "~/components/ui/button";
 import {
@@ -17,6 +17,7 @@ import {
   User,
   Moon,
   Sun,
+  type LucideIcon,
 } from "lucide-react";
 import { CourseImage } from "~/components/course-image";
 import { DevUI } from "~/components/dev-ui";
@@ -165,8 +166,27 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 // Light Shades are pastel, so in the light Theme the shade fills the tile and
 // the icon stays in the foreground colour to remain legible.
-const STAT_TILE_ICON_CLASS =
-  "accent mx-auto mb-3 flex size-12 items-center justify-center rounded-lg bg-(--accent-shade) text-foreground dark:bg-(--accent-shade)/15 dark:text-(--accent-shade)";
+function StatTile({
+  icon: Icon,
+  accentIndex,
+  children,
+}: {
+  icon: LucideIcon;
+  accentIndex: number;
+  children: ReactNode;
+}) {
+  return (
+    <div className="text-center">
+      <div
+        className="accent mx-auto mb-3 flex size-12 items-center justify-center rounded-lg bg-(--accent-shade) text-foreground dark:bg-(--accent-shade)/15 dark:text-(--accent-shade)"
+        style={accentStyle(accentAt(accentIndex))}
+      >
+        <Icon className="size-6" />
+      </div>
+      {children}
+    </div>
+  );
+}
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   const {
@@ -262,38 +282,20 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
       <section className="border-y border-border bg-muted/50 py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 sm:grid-cols-3">
-          <div className="text-center">
-            <div
-              className={STAT_TILE_ICON_CLASS}
-              style={accentStyle(accentAt(0))}
-            >
-              <BookOpen className="size-6" />
-            </div>
+          <StatTile icon={BookOpen} accentIndex={0}>
             <p className="text-2xl font-bold">{totalCourses}</p>
             <p className="text-sm text-muted-foreground">Available Courses</p>
-          </div>
-          <div className="text-center">
-            <div
-              className={STAT_TILE_ICON_CLASS}
-              style={accentStyle(accentAt(1))}
-            >
-              <GraduationCap className="size-6" />
-            </div>
+          </StatTile>
+          <StatTile icon={GraduationCap} accentIndex={1}>
             <p className="text-2xl font-bold">{totalCategories}</p>
             <p className="text-sm text-muted-foreground">Categories</p>
-          </div>
-          <div className="text-center">
-            <div
-              className={STAT_TILE_ICON_CLASS}
-              style={accentStyle(accentAt(2))}
-            >
-              <Users className="size-6" />
-            </div>
+          </StatTile>
+          <StatTile icon={Users} accentIndex={2}>
             <p className="text-2xl font-bold">Self-paced</p>
             <p className="text-sm text-muted-foreground">
               Learn on your schedule
             </p>
-          </div>
+          </StatTile>
         </div>
       </section>
 
