@@ -1,19 +1,12 @@
-import {
-  ROYGBIV as rainbow,
-  shadeOf as shade,
-  accentStyle as style,
-  type AccentColour,
-  type ThemeName,
-} from "./lib/rainbow";
+import * as rainbow from "./lib/rainbow";
+import type { AccentColour, ThemeName } from "./lib/rainbow";
 
 export type { AccentColour, ThemeName };
 
-/** The Rainbow: the seven Accent Colours, in ROYGBIV order. */
-export const ROYGBIV = rainbow;
+export const ROYGBIV = rainbow.ROYGBIV;
 
-/** The hex of an Accent Colour's Dark Shade or Light Shade for a Theme. */
 export function shadeOf(colour: AccentColour, theme: ThemeName): string {
-  return shade(colour, theme);
+  return rainbow.shadeOf(colour, theme);
 }
 
 /**
@@ -21,5 +14,5 @@ export function shadeOf(colour: AccentColour, theme: ThemeName): string {
  * under the `.dark` class without the page reading the Theme in JS.
  */
 export function accentStyle(colour: AccentColour) {
-  return style(colour);
+  return rainbow.accentStyle(colour);
 }
