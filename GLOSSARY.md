@@ -137,3 +137,22 @@ A Student's own writing about a Lesson, private to the Student who wrote it.
 One per Student per Lesson. A Note is not a Comment — a Comment is addressed
 to other people, a Note is addressed to nobody.
 _Avoid_: Annotation, scratchpad, memo
+
+### Colour
+
+**Theme**:
+Whether a Person sees Cadence light or dark.
+_Avoid_: Colour scheme, appearance, mode (on its own)
+
+**Accent Colour**:
+One named colour from the Rainbow, used to tell things apart. Each one has a Light Shade and a Dark Shade.
+
+**Rainbow**:
+The seven Accent Colours in fixed order: red, orange, yellow, green, blue, indigo, violet (ROYGBIV).
+_Avoid_: Palette (on its own), colour list
+
+**Dark Shade**:
+The Accent Colour as it originally looks, shown in the dark Theme.
+
+**Light Shade**:
+A pastel version of the same hue, shown in the light Theme.
