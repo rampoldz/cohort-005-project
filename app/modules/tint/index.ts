@@ -4,11 +4,13 @@ import {
   parseTint as parse,
   tintHue as hue,
   applyTint as apply,
+  saveTint as save,
   tintScript as script,
   type TintTarget,
+  type TintStorage,
 } from "./lib/tint";
 
-export type { TintTarget };
+export type { TintTarget, TintStorage };
 
 /** Where the browser keeps a Person's Tint between visits. */
 export const TINT_STORAGE_KEY = storageKey;
@@ -34,6 +36,17 @@ export function tintHue(colour: AccentColour): number {
  */
 export function applyTint(root: TintTarget, colour: AccentColour | null): void {
   apply(root, colour);
+}
+
+/**
+ * Keeps a Person's Tint in the browser for their next visit, or forgets it
+ * for `null`. Blocked storage leaves the Tint for this visit only.
+ */
+export function saveTint(
+  browser: { readonly localStorage: TintStorage },
+  colour: AccentColour | null
+): void {
+  save(browser, colour);
 }
 
 /**

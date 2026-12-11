@@ -2,6 +2,12 @@ import { ROYGBIV, type AccentColour } from "~/modules/rainbow";
 import { oklchHue } from "./oklch";
 
 export const TINT_STORAGE_KEY = "cadence-tint";
+const HUE_PROPERTY = "--tint-hue";
+
+export type TintStorage = {
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+};
 
 export type TintTarget = {
   dataset: DOMStringMap;
@@ -24,11 +30,21 @@ export function tintHue(colour: AccentColour): number {
 export function applyTint(root: TintTarget, colour: AccentColour | null): void {
   if (colour) {
     root.dataset.tint = colour.name;
-    root.style.setProperty("--tint-hue", String(tintHue(colour)));
+    root.style.setProperty(HUE_PROPERTY, String(tintHue(colour)));
   } else {
     delete root.dataset.tint;
-    root.style.removeProperty("--tint-hue");
+    root.style.removeProperty(HUE_PROPERTY);
   }
+}
+
+export function saveTint(
+  browser: { readonly localStorage: TintStorage },
+  colour: AccentColour | null
+): void {
+  try {
+    if (colour) browser.localStorage.setItem(TINT_STORAGE_KEY, colour.name);
+    else browser.localStorage.removeItem(TINT_STORAGE_KEY);
+  } catch {}
 }
 
 export function tintScript(): string {
@@ -40,7 +56,7 @@ export function tintScript(): string {
     if (Object.prototype.hasOwnProperty.call(hues, tint)) {
       var root = document.documentElement;
       root.dataset.tint = tint;
-      root.style.setProperty('--tint-hue', String(hues[tint]));
+      root.style.setProperty(${JSON.stringify(HUE_PROPERTY)}, String(hues[tint]));
     }
   } catch (e) {}
 })();`;

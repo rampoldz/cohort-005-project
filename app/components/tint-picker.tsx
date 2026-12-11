@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Ban } from "lucide-react";
 import { ROYGBIV, type AccentColour } from "~/modules/rainbow";
-import { TINT_STORAGE_KEY, applyTint, parseTint } from "~/modules/tint";
+import { applyTint, parseTint, saveTint } from "~/modules/tint";
 import { cn } from "~/lib/utils";
 
 const SWATCH =
@@ -18,10 +18,7 @@ export function TintPicker({ className }: { className?: string }) {
   function choose(next: AccentColour | null) {
     setTint(next);
     applyTint(document.documentElement, next);
-    try {
-      if (next) localStorage.setItem(TINT_STORAGE_KEY, next.name);
-      else localStorage.removeItem(TINT_STORAGE_KEY);
-    } catch {}
+    saveTint(window, next);
   }
 
   return (
@@ -41,18 +38,21 @@ export function TintPicker({ className }: { className?: string }) {
       >
         <Ban className="size-3" />
       </button>
-      {ROYGBIV.map((colour) => (
-        <button
-          key={colour.name}
-          type="button"
-          onClick={() => choose(colour)}
-          aria-pressed={tint === colour}
-          aria-label={`${colour.name} Tint`}
-          title={`${colour.name[0].toUpperCase()}${colour.name.slice(1)} Tint`}
-          style={{ backgroundColor: colour.dark }}
-          className={cn(SWATCH, tint === colour && CHOSEN)}
-        />
-      ))}
+      {ROYGBIV.map((colour) => {
+        const label = `${colour.name[0].toUpperCase()}${colour.name.slice(1)} Tint`;
+        return (
+          <button
+            key={colour.name}
+            type="button"
+            onClick={() => choose(colour)}
+            aria-pressed={tint === colour}
+            aria-label={label}
+            title={label}
+            style={{ backgroundColor: colour.dark }}
+            className={cn(SWATCH, tint === colour && CHOSEN)}
+          />
+        );
+      })}
     </fieldset>
   );
 }

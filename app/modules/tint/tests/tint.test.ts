@@ -5,6 +5,7 @@ import {
   parseTint,
   tintHue,
   applyTint,
+  saveTint,
   tintScript,
 } from "../index";
 import { fakeRoot, runInHead } from "./fake-root";
@@ -128,5 +129,53 @@ describe("tintScript", () => {
     const { root, refused } = runInHead(tintScript(), "blocked");
     expect(refused).toBe(true);
     expect(root.dataset.tint).toBeUndefined();
+  });
+});
+
+describe("saveTint", () => {
+  function browserWith(items: Record<string, string>) {
+    return {
+      localStorage: {
+        setItem(key: string, value: string) {
+          items[key] = value;
+        },
+        removeItem(key: string) {
+          delete items[key];
+        },
+      },
+    };
+  }
+
+  it("keeps a Tint that the head script applies on the next visit", () => {
+    const items: Record<string, string> = {};
+    saveTint(browserWith(items), byName("green"));
+    const { root } = runInHead(tintScript(), items);
+    expect(root.dataset.tint).toBe("green");
+  });
+
+  it("forgets the Tint for null, so the next visit is untinted", () => {
+    const items: Record<string, string> = {};
+    saveTint(browserWith(items), byName("green"));
+    saveTint(browserWith(items), null);
+    expect(items).toEqual({});
+    const { root } = runInHead(tintScript(), items);
+    expect(root.dataset.tint).toBeUndefined();
+  });
+
+  it("leaves other stored values alone", () => {
+    const items: Record<string, string> = { "cadence-theme": "dark" };
+    saveTint(browserWith(items), byName("red"));
+    saveTint(browserWith(items), null);
+    expect(items).toEqual({ "cadence-theme": "dark" });
+  });
+
+  it("does not throw when storage is blocked", () => {
+    const blocked = {
+      get localStorage(): never {
+        throw new Error("SecurityError");
+      },
+    };
+    expect(() => saveTint(blocked, byName("red"))).not.toThrow();
+    expect(() => saveTint(blocked, null)).not.toThrow();
   });
 });
