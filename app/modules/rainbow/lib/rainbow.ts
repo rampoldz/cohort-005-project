@@ -1,9 +1,5 @@
 import type { CSSProperties } from "react";
-
-// A local union rather than `Theme` from `~/db/schema`, so this module stays
-// safe to import in the browser. `Theme.Light` and `Theme.Dark` are
-// assignable to it.
-export type ThemeName = "light" | "dark";
+import { Theme } from "~/db/schema";
 
 export type AccentColour = {
   readonly name: string;
@@ -22,8 +18,8 @@ export const ROYGBIV: readonly AccentColour[] = Object.freeze([
   { name: "violet", dark: "#EE82EE", light: "#F4BEF4" },
 ]);
 
-export function shadeOf(colour: AccentColour, theme: ThemeName): string {
-  return theme === "dark" ? colour.dark : colour.light;
+export function shadeOf(colour: AccentColour, theme: Theme): string {
+  return theme === Theme.Dark ? colour.dark : colour.light;
 }
 
 export function accentStyle(colour: AccentColour): CSSProperties {

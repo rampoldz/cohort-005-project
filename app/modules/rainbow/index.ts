@@ -5,16 +5,16 @@ import {
   accentStyle as style,
   accentAt as at,
   type AccentColour,
-  type ThemeName,
 } from "./lib/rainbow";
+import type { Theme } from "~/db/schema";
 
-export type { AccentColour, ThemeName };
+export type { AccentColour };
 
 /** The Rainbow: the seven Accent Colours, in ROYGBIV order. */
 export const ROYGBIV = rainbow;
 
 /** The hex of an Accent Colour's Dark Shade or Light Shade for a Theme. */
-export function shadeOf(colour: AccentColour, theme: ThemeName): string {
+export function shadeOf(colour: AccentColour, theme: Theme): string {
   return shade(colour, theme);
 }
 
