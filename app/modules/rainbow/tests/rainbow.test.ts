@@ -45,7 +45,7 @@ describe("ROYGBIV", () => {
     });
   });
 
-  it("gives every Accent Colour a distinct hue in each shade", () => {
+  it("gives every Accent Colour distinct Light and Dark Shades", () => {
     expect(new Set(ROYGBIV.map((c) => c.dark)).size).toBe(7);
     expect(new Set(ROYGBIV.map((c) => c.light)).size).toBe(7);
   });
