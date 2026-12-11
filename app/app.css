@@ -144,3 +144,13 @@
   width: 50%;
   animation: loading-bar-shimmer 1.2s ease-in-out infinite;
 }
+
+/* Accent Colours from the rainbow module. `accentStyle` sets both shades on
+   the element; the stylesheet, not React, picks one, so the server-rendered
+   HTML is right in either Theme before hydration. */
+.accent {
+  --accent-shade: var(--accent-light);
+}
+.dark .accent {
+  --accent-shade: var(--accent-dark);
+}
