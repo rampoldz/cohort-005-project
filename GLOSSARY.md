@@ -155,4 +155,4 @@ _Avoid_: Palette (on its own), colour list
 The Accent Colour as it originally looks, shown in the dark Theme.
 
 **Light Shade**:
-A pastel version of the same hue as the Dark Shade, shown in the light Theme.
+A pastel version of the same hue, shown in the light Theme.
