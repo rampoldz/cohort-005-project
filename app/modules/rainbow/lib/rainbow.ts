@@ -1,8 +1,17 @@
 import type { CSSProperties } from "react";
 import { Theme } from "~/db/schema";
 
+export type AccentColourName =
+  | "red"
+  | "orange"
+  | "yellow"
+  | "green"
+  | "blue"
+  | "indigo"
+  | "violet";
+
 export type AccentColour = {
-  readonly name: string;
+  readonly name: AccentColourName;
   readonly dark: string;
   readonly light: string;
 };
