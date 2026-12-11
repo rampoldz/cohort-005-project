@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { CourseImage } from "~/components/course-image";
 import { DevUI } from "~/components/dev-ui";
+import { accentAt, accentStyle } from "~/modules/rainbow";
 import { getCurrentUserId, getDevCountry } from "~/lib/session";
 import { getCountryTierInfo, COUNTRIES } from "~/lib/ppp";
 import { eq, like, and, or, sql } from "drizzle-orm";
@@ -162,6 +163,11 @@ export async function loader({ request }: Route.LoaderArgs) {
   };
 }
 
+// Light Shades are pastel, so in the light Theme the shade fills the tile and
+// the icon stays in the foreground colour to remain legible.
+const STAT_TILE_ICON_CLASS =
+  "accent mx-auto mb-3 flex size-12 items-center justify-center rounded-lg bg-(--accent-shade) text-foreground dark:bg-(--accent-shade)/15 dark:text-(--accent-shade)";
+
 export default function Home({ loaderData }: Route.ComponentProps) {
   const {
     featuredCourses,
@@ -257,22 +263,31 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <section className="border-y border-border bg-muted/50 py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 sm:grid-cols-3">
           <div className="text-center">
-            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-lg bg-primary/10">
-              <BookOpen className="size-6 text-primary" />
+            <div
+              className={STAT_TILE_ICON_CLASS}
+              style={accentStyle(accentAt(0))}
+            >
+              <BookOpen className="size-6" />
             </div>
             <p className="text-2xl font-bold">{totalCourses}</p>
             <p className="text-sm text-muted-foreground">Available Courses</p>
           </div>
           <div className="text-center">
-            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-lg bg-primary/10">
-              <GraduationCap className="size-6 text-primary" />
+            <div
+              className={STAT_TILE_ICON_CLASS}
+              style={accentStyle(accentAt(1))}
+            >
+              <GraduationCap className="size-6" />
             </div>
             <p className="text-2xl font-bold">{totalCategories}</p>
             <p className="text-sm text-muted-foreground">Categories</p>
           </div>
           <div className="text-center">
-            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-lg bg-primary/10">
-              <Users className="size-6 text-primary" />
+            <div
+              className={STAT_TILE_ICON_CLASS}
+              style={accentStyle(accentAt(2))}
+            >
+              <Users className="size-6" />
             </div>
             <p className="text-2xl font-bold">Self-paced</p>
             <p className="text-sm text-muted-foreground">
@@ -301,13 +316,16 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </Button>
           </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredCourses.map((course) => (
+            {featuredCourses.map((course, index) => (
               <Link
                 key={course.id}
                 to={`/courses/${course.slug}`}
                 className="group"
               >
-                <Card className="h-full overflow-hidden pt-0 transition-shadow group-hover:shadow-md">
+                <Card
+                  className="accent h-full overflow-hidden border-t-4 border-t-(--accent-shade) pt-0 transition-shadow group-hover:shadow-md"
+                  style={accentStyle(accentAt(index))}
+                >
                   <CourseImage
                     src={course.coverImageUrl}
                     alt={course.title}

@@ -43,6 +43,12 @@ export enum TeamMemberRole {
   Member = "member",
 }
 
+// Not stored in any table, so it needs no migration.
+export enum Theme {
+  Light = "light",
+  Dark = "dark",
+}
+
 // ─── Tables ───
 
 export const users = sqliteTable("users", {
