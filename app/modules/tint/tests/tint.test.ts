@@ -1,13 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { ROYGBIV } from "~/modules/rainbow";
-import {
-  TINT_STORAGE_KEY,
-  parseTint,
-  tintHue,
-  applyTint,
-  saveTint,
-  tintScript,
-} from "../index";
+import { parseTint, tintHue, applyTint, saveTint, tintScript } from "../index";
 import { fakeRoot, runInHead } from "./fake-root";
 
 function byName(name: string) {
@@ -15,12 +8,6 @@ function byName(name: string) {
   if (!colour) throw new Error(`${name} is not in the Rainbow`);
   return colour;
 }
-
-describe("TINT_STORAGE_KEY", () => {
-  it("is cadence-tint, beside cadence-theme", () => {
-    expect(TINT_STORAGE_KEY).toBe("cadence-tint");
-  });
-});
 
 describe("parseTint", () => {
   it.each(ROYGBIV)("reads $name as that Accent Colour", (colour) => {
@@ -149,6 +136,7 @@ describe("saveTint", () => {
   it("keeps a Tint that the head script applies on the next visit", () => {
     const items: Record<string, string> = {};
     saveTint(browserWith(items), byName("green"));
+    expect(items).toEqual({ "cadence-tint": "green" });
     const { root } = runInHead(tintScript(), items);
     expect(root.dataset.tint).toBe("green");
   });

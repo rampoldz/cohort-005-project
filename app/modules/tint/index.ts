@@ -1,6 +1,5 @@
 import type { AccentColour } from "~/modules/rainbow";
 import {
-  TINT_STORAGE_KEY as storageKey,
   parseTint as parse,
   tintHue as hue,
   applyTint as apply,
@@ -11,9 +10,6 @@ import {
 } from "./lib/tint";
 
 export type { TintTarget, TintStorage };
-
-/** Where the browser keeps a Person's Tint between visits. */
-export const TINT_STORAGE_KEY = storageKey;
 
 /**
  * The Accent Colour a stored value names, or `null` for no Tint. Anything
