@@ -156,3 +156,7 @@ The Accent Colour as it originally looks, shown in the dark Theme.
 
 **Light Shade**:
 A pastel version of the same hue as the Dark Shade, shown in the light Theme.
+
+**Tint**:
+One Accent Colour a Person chooses to colour the whole of Cadence, in either Theme. Under a Tint, Accent Colours give way to it. A Person has no Tint until they choose one, and the choice stays in their browser.
+_Avoid_: Colour theme, colour mode, skin
