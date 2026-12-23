@@ -16,7 +16,6 @@ function serverTheme(): ThemeName {
   return "light";
 }
 
-/** Shows every toast in the Theme of the page, and follows a switch. */
 export function ThemeToaster() {
   const theme = useSyncExternalStore(subscribe, pageTheme, serverTheme);
   return (

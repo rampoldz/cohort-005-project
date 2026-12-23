@@ -1,6 +1,5 @@
 import type { ThemeName } from "~/modules/rainbow";
 
-/** The Theme the page shows now, read from the `dark` class on its root. */
 export function currentTheme(root: HTMLElement): ThemeName {
   return root.classList.contains("dark") ? "dark" : "light";
 }
