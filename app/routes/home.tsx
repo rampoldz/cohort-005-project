@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useState, useEffect } from "react";
+import { currentTheme } from "~/lib/theme";
 import type { Route } from "./+types/home";
 import { Button } from "~/components/ui/button";
 import {
@@ -183,7 +184,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
+    setIsDark(currentTheme(document.documentElement) === "dark");
   }, []);
 
   function toggleDarkMode() {
