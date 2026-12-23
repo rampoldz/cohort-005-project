@@ -1,5 +1,6 @@
 import { NavLink, Form } from "react-router";
 import { useState, useEffect } from "react";
+import { currentTheme } from "~/lib/theme";
 import { cn } from "~/lib/utils";
 import { UserRole } from "~/db/schema";
 import { UserAvatar } from "~/components/user-avatar";
@@ -131,7 +132,7 @@ export function Sidebar({
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
+    setIsDark(currentTheme(document.documentElement) === "dark");
   }, []);
 
   function toggleDarkMode() {
